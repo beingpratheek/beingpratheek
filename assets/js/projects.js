@@ -1,7 +1,8 @@
 let projects = [
   {
     title: "Athletes Performance Analysis",
-    description: "Interactive Dashboard for Analyzing Olympic Athlete Performance Trends",
+    description:
+      "Interactive Dashboard for Analyzing Olympic Athlete Performance Trends",
     category: "analysis",
     image_link: "./assets/projects/athlete-analysis.jpg",
     github_link: "https://github.com/pxxthik/Olympics-Athletes-Performance",
@@ -10,9 +11,11 @@ let projects = [
   },
   {
     title: "Real Estate Data Science Application",
-    description: "Get instant price estimates using our AI-powered valuation tool 🤖",
+    description:
+      "Get instant price estimates using our AI-powered valuation tool 🤖",
     category: "machine learning",
     image_link: "./assets/projects/house-with-garden.jpg",
+    video_link: "./assets/projects/Real Estate Data Science Application.webm",
     github_link: "https://github.com/pxxthik/Real-Estate-Data-Science",
     website_link: "https://pxxthik-capstone-real-estate.hf.space/",
     date: "20 April 2024",
@@ -47,19 +50,39 @@ for (let i = 0; i < projects.length; i++) {
           <h3 class="proj-title-v2">${projects[i].title}</h3>
       </div>
       <div class="proj-image-container">
-          <img src="${projects[i].image_link}" alt="${projects[i].title}">
+        ${
+          projects[i].video_link
+            ? `
+        <video class="proj-image-v2" 
+               src="${projects[i].video_link}" 
+               poster="${projects[i].image_link}"
+               autoplay 
+               muted 
+               onended="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        </video>
+        <img src="${projects[i].image_link}" 
+             alt="${projects[i].title}" 
+             class="proj-image-v2" 
+             style="display:none;">`
+            : `<img src="${projects[i].image_link}" alt="${projects[i].title}" class="proj-image-v2">`
+        }
+          
       </div>
       <div class="proj-body-v2">
           <p class="proj-desc-v2">${projects[i].description}</p>
           <div class="proj-footer-v2">
               <div class="proj-meta">
-                  <span><i class="uil uil-calendar-alt"></i> ${projects[i].date}</span>
+                  <span><i class="uil uil-calendar-alt"></i> ${
+                    projects[i].date
+                  }</span>
               </div>
               <div class="proj-links-v2">
                   <a href="${projects[i].github_link}" class="proj-link-v2">
                       <i class="uil uil-code-branch"></i>
                   </a>
-                  <a href="${projects[i].website_link}" target="_blank" class="proj-link-v2">
+                  <a href="${
+                    projects[i].website_link
+                  }" target="_blank" class="proj-link-v2">
                       <i class="uil uil-external-link-alt"></i>
                   </a>
               </div>

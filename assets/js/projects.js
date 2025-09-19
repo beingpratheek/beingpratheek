@@ -44,6 +44,24 @@ let projects = [
 ];
 
 let project_container = document.getElementById("project_container");
+let currentVideoIndex = 0;
+
+// Function to play the next video in sequence
+function playNextVideo() {
+  // Find the next project with a video
+  while (currentVideoIndex < projects.length && !projects[currentVideoIndex].video_link) {
+    currentVideoIndex++;
+  }
+  
+  if (currentVideoIndex < projects.length) {
+    const videoElement = document.querySelector(`#video-${currentVideoIndex}`);
+    if (videoElement) {
+      videoElement.play();
+    }
+  }
+}
+
+// Generate the HTML for all projects
 for (let i = 0; i < projects.length; i++) {
   project_container.innerHTML += `
   <div class="proj-card-v2">
@@ -55,11 +73,11 @@ for (let i = 0; i < projects.length; i++) {
           projects[i].video_link
             ? `
         <video class="proj-image-v2" 
+               id="video-${i}"
                src="${projects[i].video_link}" 
                poster="${projects[i].image_link}"
-               autoplay 
                muted 
-               onended="this.style.display='none'; this.nextElementSibling.style.display='block';">
+               onended="this.style.display='none'; this.nextElementSibling.style.display='block'; currentVideoIndex++; playNextVideo();">
         </video>
         <img src="${projects[i].image_link}" 
              alt="${projects[i].title}" 
@@ -67,7 +85,6 @@ for (let i = 0; i < projects.length; i++) {
              style="display:none;">`
             : `<img src="${projects[i].image_link}" alt="${projects[i].title}" class="proj-image-v2">`
         }
-          
       </div>
       <div class="proj-body-v2">
           <p class="proj-desc-v2">${projects[i].description}</p>
@@ -91,3 +108,6 @@ for (let i = 0; i < projects.length; i++) {
       </div>
   </div>`;
 }
+
+// Start playing the first video
+playNextVideo();

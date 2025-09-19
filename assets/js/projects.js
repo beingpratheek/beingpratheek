@@ -6,6 +6,7 @@ let projects = [
     category: "analysis",
     image_link: "./assets/projects/athlete-analysis.jpg",
     github_link: "https://github.com/pxxthik/Olympics-Athletes-Performance",
+    video_link: "./assets/projects/OlympicAthleteThumbnailVideo.webm",
     website_link: "https://pxxthik-olympics-athletes-performance.hf.space/",
     date: "17 December 2024",
   },

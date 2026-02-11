@@ -1,5 +1,17 @@
 let experiences = [
   {
+    icon: "uil uil-server",
+    expDate: "Jan 2026 - Present",
+    expTitle: "Backend Developer",
+    expCompany: "SuperShyft (Formerly Fitnastic)",
+    expSkills: ["FastAPI", "PostgreSQL", "System Design", "API Development"],
+    expLists: [
+      "Designed and developed scalable REST APIs using FastAPI for core business workflows.",
+      "Architected modular backend structure.",
+      "Collaborated with frontend and product teams to translate business requirements into robust backend solutions."
+    ],
+  },
+  {
     icon: "uil uil-processor",
     expDate: "Aug 2025 - Present",
     expTitle: "AI Engineer",

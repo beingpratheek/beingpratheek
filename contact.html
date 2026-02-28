@@ -131,17 +131,19 @@
                         </div>
                     </div>
                     <div class="col">
-                        <form action="https://formspree.io/f/xpwrvekw" method="POST" class="form-control">
+                        <form id="contactForm" action="https://formspree.io/f/xpwrvekw" method="POST" class="form-control" novalidate>
 
                             <div class="form-inputs">
-                                <input type="text" class="input-field" placeholder="Name" name="name">
-                                <input type="text" class="input-field" placeholder="Email" name="email">
+                                <input type="text" class="input-field" placeholder="Name" name="name" required>
+                                <input type="email" class="input-field" placeholder="Email" name="email" required>
                             </div>
                             <div class="text-area">
-                                <textarea placeholder="Message" name="message"></textarea>
+                                <textarea placeholder="Message" name="message" required></textarea>
                             </div>
                             <div class="form-button">
-                                <button class="btn" type="submit">Send <i class="uil uil-message"></i></button>
+                                <button class="btn" id="contactSubmitBtn" type="submit">
+                                    Send <i class="uil uil-message"></i>
+                                </button>
                             </div>
                         </form>
                     </div>
@@ -181,6 +183,108 @@
     <!-- ----- MAIN JS ----- -->
     <script src="assets/js/main.js"></script>
     <script src="assets/js/htmlSections.js"></script>
+
+    <!-- ----- CONTACT FORM TOAST ----- -->
+    <!-- Toast Notification -->
+    <div id="formToast" class="form-toast" role="alert" aria-live="polite">
+        <div class="form-toast-icon">
+            <i id="formToastIcon" class="uil uil-check-circle"></i>
+        </div>
+        <div class="form-toast-body">
+            <p id="formToastTitle" class="form-toast-title">Message Sent!</p>
+            <p id="formToastMsg" class="form-toast-message">Thanks for reaching out. I'll get back to you soon.</p>
+        </div>
+        <button class="form-toast-close" onclick="closeFormToast()" aria-label="Close">
+            <i class="uil uil-times"></i>
+        </button>
+    </div>
+
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn  = document.getElementById('contactSubmitBtn');
+        const toast      = document.getElementById('formToast');
+        const toastIcon  = document.getElementById('formToastIcon');
+        const toastTitle = document.getElementById('formToastTitle');
+        const toastMsg   = document.getElementById('formToastMsg');
+        let toastTimer   = null;
+
+        contactForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // --- Client-side validation ---
+            const name    = contactForm.querySelector('[name="name"]').value.trim();
+            const email   = contactForm.querySelector('[name="email"]').value.trim();
+            const message = contactForm.querySelector('[name="message"]').value.trim();
+
+            if (!name || !email || !message) {
+                showToast('error', 'Empty Fields', 'Please fill in all fields before sending.');
+                return;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                showToast('error', 'Invalid Email', 'Please enter a valid email address.');
+                return;
+            }
+
+            // --- Loading state ---
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Sending… <i class="uil uil-spinner-alt spin-icon"></i>';
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(contactForm)
+                });
+
+                if (response.ok) {
+                    contactForm.reset();
+                    showToast('success', 'Message Sent!', "Thanks for reaching out. I'll get back to you soon.");
+                } else {
+                    const data = await response.json();
+                    const errMsg = (data && data.errors)
+                        ? data.errors.map(err => err.message).join(', ')
+                        : 'Something went wrong. Please try again.';
+                    showToast('error', 'Failed to Send', errMsg);
+                }
+            } catch (err) {
+                showToast('error', 'Network Error', 'Could not connect. Please check your internet and try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Send <i class="uil uil-message"></i>';
+            }
+        });
+
+        function showToast(type, title, message) {
+            // Reset
+            toast.classList.remove('toast-success', 'toast-error', 'toast-visible');
+            clearTimeout(toastTimer);
+
+            toastTitle.textContent = title;
+            toastMsg.textContent   = message;
+
+            if (type === 'success') {
+                toast.classList.add('toast-success');
+                toastIcon.className = 'uil uil-check-circle';
+            } else {
+                toast.classList.add('toast-error');
+                toastIcon.className = 'uil uil-times-circle';
+            }
+
+            // Trigger reflow so animation re-runs
+            void toast.offsetWidth;
+            toast.classList.add('toast-visible');
+
+            // Auto-dismiss after 5 seconds
+            toastTimer = setTimeout(closeFormToast, 5000);
+        }
+
+        function closeFormToast() {
+            toast.classList.remove('toast-visible');
+            clearTimeout(toastTimer);
+        }
+    </script>
 </body>
 
 </html>

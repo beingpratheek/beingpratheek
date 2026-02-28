@@ -854,3 +854,125 @@ footer{
         right: auto !important;
     }
 }
+
+/* ----- CONTACT FORM TOAST NOTIFICATION ----- */
+.form-toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 300px;
+    max-width: 420px;
+    padding: 18px 20px;
+    background: var(--color-white);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid var(--first-color);
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.form-toast.toast-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+}
+
+/* Success state */
+.form-toast.toast-success {
+    border-left-color: rgb(34, 197, 94);
+}
+.form-toast.toast-success .form-toast-icon i {
+    color: rgb(34, 197, 94);
+}
+
+/* Error state */
+.form-toast.toast-error {
+    border-left-color: rgb(239, 68, 68);
+}
+.form-toast.toast-error .form-toast-icon i {
+    color: rgb(239, 68, 68);
+}
+
+.form-toast-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(110, 87, 224, 0.08);
+}
+.form-toast.toast-success .form-toast-icon {
+    background: rgba(34, 197, 94, 0.1);
+}
+.form-toast.toast-error .form-toast-icon {
+    background: rgba(239, 68, 68, 0.1);
+}
+.form-toast-icon i {
+    font-size: 22px;
+    color: var(--first-color);
+}
+
+.form-toast-body {
+    flex: 1;
+}
+.form-toast-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color-second);
+    margin-bottom: 3px;
+}
+.form-toast-message {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+}
+
+.form-toast-close {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    transition: background 0.2s, color 0.2s;
+}
+.form-toast-close:hover {
+    background: #f3f3f3;
+    color: var(--text-color-second);
+}
+.form-toast-close i {
+    font-size: 18px;
+}
+
+/* Spinner animation for loading state */
+@keyframes spinRotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+.spin-icon {
+    display: inline-block;
+    animation: spinRotate 0.9s linear infinite;
+}
+
+/* Mobile: toast appears at bottom-center */
+@media only screen and (max-width: 540px) {
+    .form-toast {
+        bottom: 20px;
+        right: 16px;
+        left: 16px;
+        min-width: unset;
+        max-width: unset;
+    }
+}

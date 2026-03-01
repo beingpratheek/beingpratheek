@@ -4,8 +4,8 @@ const smallIntro = document.getElementById("smallIntro");
 footerContact.innerHTML = `
     <a href="contact" class="btn">Contact Me<i class="uil uil-angle-right"></i></a>
     <div class="top-footer">
-        <p><a href="mailto:pratheekbedrejun20@gmail.com"
-                style="text-decoration: none; color: black;">pratheekbedrejun20@gmail.com</a></p>
+        <p><a href="mailto:me@pratheekbedre.in"
+                style="text-decoration: none; color: black;">me@pratheekbedre.in</a></p>
     </div>
     <div class="middle-footer">
         <ul class="footer-social-icons">

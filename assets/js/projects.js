@@ -1,5 +1,16 @@
 let projects = [
   {
+    title: "Swiggy Delivery Time Prediction",
+    description:
+      "An end-to-end ML project that predicts food delivery time (in minutes) using a Stacking Regressor, with a DVC pipeline.",
+    category: "machine learning",
+    image_link: "./assets/projects/swiggy-delivery-time-prediction.png",
+    github_link: "https://github.com/pxxthik/Swiggy-Delivery-Time-Prediction",
+    video_link: "./assets/projects/Swiggy-Project.webm",
+    website_link: "https://fooddeliverytimeprediction.pythonanywhere.com",
+    date: "11 March 2025",
+  },
+  {
     title: "Athletes Performance Analysis",
     description:
       "Interactive Dashboard for Analyzing Olympic Athlete Performance Trends",

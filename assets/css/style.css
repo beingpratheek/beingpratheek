@@ -118,23 +118,25 @@ nav.header-scrolled{
 .nav-logo{
    position: relative;
    display: flex;
-   align-items: center;
+   align-items: baseline;
    line-height: 1;
    flex-shrink: 0;
 }
 .nav-name{
-    font-size: 30px;
+    font-size: clamp(18px, 2vw, 26px);
     font-weight: 600;
     color: var(--text-color-third);
     line-height: 1;
 }
-.nav-logo span{
-    position: absolute;
-    top: -15px;
-    right: -20px;
-    font-size: 5em;
-    color: var(--text-color-second);
-    pointer-events: none;
+.nav-name .logo-dot{
+    display: inline-block;
+    width: 0.22em;
+    height: 0.22em;
+    margin-left: 0.06em;
+    border-radius: 50%;
+    background: var(--text-color-second);
+    /* Sit on the text baseline like a period */
+    vertical-align: 0.05em;
 }
 .nav-menu, .nav_menu_list{
     display: flex;

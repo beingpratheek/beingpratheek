@@ -51,22 +51,34 @@ const sr = ScrollReveal({
       reset: false     
 })
 
-/* -- HOME -- */
-sr.reveal('.featured-text-card',{})
-sr.reveal('.featured-name',{delay: 100})
-sr.reveal('.featured-text-info',{delay: 200})
-sr.reveal('.featured-text-btn',{delay: 200})
-sr.reveal('.social_icons',{delay: 200})
-sr.reveal('.featured-image',{delay: 300})
+function clearRevealTransform(el) {
+  el.style.transform = 'none';
+}
 
-sr.reveal('.exp-item', {interval: 200})
+/* -- HOME -- */
+sr.reveal('.featured-text-card',{afterReveal: clearRevealTransform})
+sr.reveal('.featured-name',{delay: 100, afterReveal: clearRevealTransform})
+sr.reveal('.featured-text-info',{delay: 200, afterReveal: clearRevealTransform})
+sr.reveal('.featured-text-btn',{delay: 200, afterReveal: clearRevealTransform})
+sr.reveal('.social_icons',{delay: 200, afterReveal: clearRevealTransform})
+sr.reveal('.featured-image',{delay: 300, afterReveal: clearRevealTransform})
+
+sr.reveal('.exp-item', {
+  interval: 200,
+  afterReveal: clearRevealTransform
+})
 
 
 /* -- PROJECT BOX -- */
-sr.reveal('.project-box',{interval: 200})
+sr.reveal('.project-box',{
+  interval: 200,
+  afterReveal: clearRevealTransform
+})
 
 /* -- HEADINGS -- */
-sr.reveal('.top-header',{})
+sr.reveal('.top-header',{
+  afterReveal: clearRevealTransform
+})
 
 /* ----- ## -- SCROLL REVEAL LEFT_RIGHT ANIMATION -- ## ----- */
 
@@ -78,11 +90,11 @@ sr.reveal('.top-header',{})
 // reset: false
 // })
 
-sr.reveal('.contact-info',{delay: 100})
-sr.reveal('.about_image',{delay: 100})
-sr.reveal('.about-info',{delay: 100})
-sr.reveal('.skills-box',{delay: 100})
-sr.reveal('.form-control',{delay: 100})
+sr.reveal('.contact-info',{delay: 100, afterReveal: clearRevealTransform})
+sr.reveal('.about_image',{delay: 100, afterReveal: clearRevealTransform})
+sr.reveal('.about-info',{delay: 100, afterReveal: clearRevealTransform})
+sr.reveal('.skills-box',{delay: 100, afterReveal: clearRevealTransform})
+sr.reveal('.form-control',{delay: 100, afterReveal: clearRevealTransform})
 
 
 

@@ -105,7 +105,10 @@ nav{
     background: var(--body-color);
     padding-inline: 9vw;
     transition: .3s;
-    z-index: 100;
+    /* Keep nav above ScrollReveal layers (transform creates stacking contexts that otherwise paint over the bar) */
+    z-index: 1000;
+    isolation: isolate;
+    transform: translateZ(0);
 }
 .nav-logo{
    position: relative;
@@ -130,11 +133,14 @@ nav{
     position: relative;
 }
 .nav-link{
+    display: inline-block;
     text-decoration: none;
     color: var(--text-color-second);
     font-weight: 500;
     padding-inline: 10px;
     margin-inline: 15px;
+    line-height: normal;
+    vertical-align: middle;
 }
 .nav-menu-btn{
     display: none;
@@ -152,8 +158,8 @@ nav{
     content: '';
     position: absolute;
     left: 50%;
-    bottom: -15px;
-    transform: translate(-50%, -50%);
+    top: calc(100% + 4px);
+    transform: translateX(-50%);
     width: 5px;
     height: 5px;
     background: var(--first-color);

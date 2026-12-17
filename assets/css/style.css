@@ -185,12 +185,22 @@ nav{
     width: 50%;
     padding-left: 20px;
 }
-.featured-text-card span{
+.featured-text-card span,
+.featured-text-card h1{
     background: var(--third-color);
     color: var(--color-white);
     padding: 3px 8px;
     font-size: 12px;
     border-radius: 5px;
+    font-weight: 600;
+    margin: 0;
+    display: inline-block;
+}
+.featured-text-card .hero-role{
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color-second);
 }
 .featured-name{
     font-size: 50px;
@@ -253,10 +263,12 @@ nav{
     overflow: hidden;
     animation: imgFloat 7s ease-in-out infinite;
 }
+.image picture,
 .image img{
     width: 380px;
     height: 380px;
     object-fit: cover;
+    display: block;
 }
 @keyframes imgFloat {
     50%{
@@ -305,7 +317,9 @@ nav{
     text-align: center;
     margin-bottom: 5em;
 }
-.top-header h1{
+.top-header h1,
+.top-header h2{
+    font-size: 2em;
     font-weight: 600;
     color: var(--text-color-second);
     margin-bottom: 10px;
@@ -339,15 +353,18 @@ h3{
     font-size: 15px;
     color: #777;
 }
-.about-btn button{
+.about-btn button,
+.about-btn a.btn{
     position: absolute;
     right: 20px;
     bottom: 20px;
     background: var(--first-color);
     color: var(--color-white);
     border-radius: 30px;
+    text-decoration: none;
 }
-.about-btn button:hover{
+.about-btn button:hover,
+.about-btn a.btn:hover{
     background: var(--first-color-hover);
 }
 
@@ -627,7 +644,7 @@ footer{
     .featured-text{
         padding: 0;
     }
-    .image, .image img{
+    .image, .image picture, .image img{
         width: 320px;
         height: 320px;
     }
@@ -685,7 +702,7 @@ footer{
         width: 100%;
         margin-top: 130px;
     }
-    .image, .image img{
+    .image, .image picture, .image img{
         width: 280px;
         height: 280px;
     }

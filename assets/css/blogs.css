@@ -45,7 +45,8 @@
     justify-content: space-between;
   }
 
-  h1 {
+  h1,
+  h2 {
     font-size: 20px;
     margin: 0;
     color: #333;
@@ -76,7 +77,8 @@
   @media (min-width: 60em) {
     grid-column: 1 / span 2;
 
-    h1 {
+    h1,
+    h2 {
       font-size: 24px;
     }
   }

@@ -12,40 +12,97 @@
     gtag('config', 'G-RYG5E311WV');
     </script>
     <meta charset="UTF-8">
+    <link rel="canonical" href="https://pratheek-bedre.web.app/projects">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Pratheek Bedre | Data Scientist showcasing machine learning projects, certifications, and data science experience.">
-    <meta name="keywords" content="Data Science, Machine Learning Projects, Data Scientist Portfolio, Pratheek Bedre, Python, Deep Learning, AI Developer, ML Resume, Analytics Portfolio, AI Projects">
+    <meta name="description" content="End-to-end data science projects by Pratheek Bedre: delivery time prediction with a stacking regressor, Olympic athlete analysis, real estate valuation and more.">
     <meta name="author" content="Pratheek Bedre">
 
     <!-- Open Graph (Facebook, LinkedIn) -->
-    <meta property="og:title" content="Pratheek Bedre | Data Science Portfolio">
-    <meta property="og:description" content="Portfolio of Pratheek Bedre, a data scientist and machine learning enthusiast.">
-    <meta property="og:image" content="https://pratheek-bedre.web.app/assets/images/avatar.JPG">
-    <meta property="og:url" content="https://pratheek-bedre.web.app">
+    <meta property="og:title" content="Data Science and ML Projects | Pratheek Bedre">
+    <meta property="og:description" content="End-to-end data science projects by Pratheek Bedre: delivery time prediction with a stacking regressor, Olympic athlete analysis, real estate valuation and more.">
+    <meta property="og:image" content="https://pratheek-bedre.web.app/assets/images/pratheek.png">
+    <!-- TODO: replace with a dedicated 1200x630 cover image for social previews -->
+    <meta property="og:image:width" content="1254">
+    <meta property="og:image:height" content="1254">
+    <meta property="og:image:alt" content="Pratheek Bedre">
+    <meta property="og:url" content="https://pratheek-bedre.web.app/projects">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Pratheek Bedre">
+    <meta property="og:locale" content="en_IN">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pratheek Bedre | Data Science">
-    <meta name="twitter:description" content="Check out my machine learning projects, certifications, and experience.">
-    <meta name="twitter:image" content="https://pratheek-bedre.web.app/assets/images/avatar.JPG">
+    <meta name="twitter:title" content="Data Science and ML Projects | Pratheek Bedre">
+    <meta name="twitter:description" content="End-to-end data science projects by Pratheek Bedre: delivery time prediction with a stacking regressor, Olympic athlete analysis, real estate valuation and more.">
+    <meta name="twitter:image" content="https://pratheek-bedre.web.app/assets/images/pratheek.png">
 
     <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
         {
-            "@context": "https://schema.org/",
-            "@type": "Person",
-            "name": "Pratheek Bedre",
-            "url": "https://pratheek-bedre.web.app/",
-            "image": "https://pratheek-bedre.web.app/assets/images/avatar.JPG",
-            "sameAs": [
-                "https://www.linkedin.com/in/pratheek-bedre/",
-                "https://github.com/pxxthik"
-            ],
-            "jobTitle": "Data Scientist",
-            "description": "Computer Science student passionate about Machine Learning and Data Science. Check out my projects, experience, and certifications."
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Swiggy Delivery Time Prediction",
+          "description": "An end-to-end ML project that predicts food delivery time (in minutes) using a Stacking Regressor, with a DVC pipeline.",
+          "url": "https://fooddeliverytimeprediction.pythonanywhere.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Athletes Performance Analysis",
+          "description": "Interactive Dashboard for Analyzing Olympic Athlete Performance Trends",
+          "url": "https://pxxthik-olympics-athletes-performance.hf.space/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Real Estate Data Science Application",
+          "description": "Get instant price estimates using our AI-powered valuation tool",
+          "url": "https://pxxthik-capstone-real-estate.hf.space/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "TV Shows Analysis",
+          "description": "Analyzing TV shows, revealing viewer insights and market trends.",
+          "url": "https://tvshows.streamlit.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Book Recommender System",
+          "description": "Book recommender with Collaborative Filtering & Nearest Neighbors.",
+          "url": "https://book-recommender-cf.streamlit.app/"
         }
+      ]
+    }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://pratheek-bedre.web.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://pratheek-bedre.web.app/projects"
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin>
 
     <!-- --------- UNICONS ---------- -->
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
@@ -56,7 +113,7 @@
     <!-- --------- FAVICON ---------- -->
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
 
-    <title>Pratheek Bedre | Data Science Projects</title>
+    <title>Machine Learning and Data Science Projects | Pratheek Bedre</title>
 </head>
 
 <body>
@@ -75,19 +132,19 @@
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
-                        <a href="experience" class="nav-link" onclick="myMenuFunction()">Experience</a>
+                        <a href="/experience" class="nav-link" onclick="myMenuFunction()">Experience</a>
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
-                        <a href="projects" class="nav-link active-link" onclick="myMenuFunction()">Projects</a>
+                        <a href="/projects" class="nav-link active-link" onclick="myMenuFunction()">Projects</a>
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
-                        <a href="blogs" class="nav-link" onclick="myMenuFunction()">Blogs</a>
+                        <a href="/blogs" class="nav-link" onclick="myMenuFunction()">Blogs</a>
                         <div class="circle"></div>
                     </li>
                     <li class="nav_list">
-                        <a href="contact" class="nav-link" onclick="myMenuFunction()">Contact</a>
+                        <a href="/contact" class="nav-link" onclick="myMenuFunction()">Contact</a>
                         <div class="circle"></div>
                     </li>
                 </ul>
@@ -100,63 +157,258 @@
             </div>
         </nav>
 
-
-
-
-
-
-
         <!-- -------------- MAIN ---------------- -->
         <main class="wrapper">
-            <!-- -------------- FEATURED BOX ---------------- -->
-
             <section class="section" id="projects">
                 <div class="top-header" style="margin: 4em 0 1em 0;">
                     <h1>Projects</h1>
                     <span>Browse My Recent</span>
                 </div>
                 <div class="project-mosaic" id="project_container">
-                    <!-- Project cards will be inserted here by JS -->
+                    <div class="proj-card-v2">
+                        <div class="proj-header-v2">
+                            <h3 class="proj-title-v2">Swiggy Delivery Time Prediction</h3>
+                        </div>
+                        <div class="proj-image-container">
+                            <video class="proj-image-v2"
+                                   id="video-0"
+                                   src="./assets/projects/Swiggy-Project.webm"
+                                   poster="./assets/projects/swiggy-delivery-time-prediction.jpg"
+                                   muted
+                                   preload="none"
+                                   playsinline></video>
+                            <img src="./assets/projects/swiggy-delivery-time-prediction.jpg"
+                                 alt="Swiggy Delivery Time Prediction"
+                                 class="proj-image-v2"
+                                 width="1200"
+                                 height="669"
+                                 loading="lazy"
+                                 style="display:none;">
+                        </div>
+                        <div class="proj-body-v2">
+                            <p class="proj-desc-v2">An end-to-end ML project that predicts food delivery time (in minutes) using a Stacking Regressor, with a DVC pipeline.</p>
+                            <div class="proj-footer-v2">
+                                <div class="proj-meta">
+                                    <span><i class="uil uil-calendar-alt"></i> 11 March 2025</span>
+                                </div>
+                                <div class="proj-links-v2">
+                                    <a href="https://github.com/beingpratheek/Swiggy-Delivery-Time-Prediction" class="proj-link-v2" target="_blank" rel="noopener">
+                                        <i class="uil uil-code-branch"></i>
+                                    </a>
+                                    <a href="https://fooddeliverytimeprediction.pythonanywhere.com" target="_blank" rel="noopener" class="proj-link-v2">
+                                        <i class="uil uil-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-card-v2">
+                        <div class="proj-header-v2">
+                            <h3 class="proj-title-v2">Athletes Performance Analysis</h3>
+                        </div>
+                        <div class="proj-image-container">
+                            <video class="proj-image-v2"
+                                   id="video-1"
+                                   src="./assets/projects/OlympicAthleteThumbnailVideo.webm"
+                                   poster="./assets/projects/athlete-analysis.jpg"
+                                   muted
+                                   preload="none"
+                                   playsinline></video>
+                            <img src="./assets/projects/athlete-analysis.jpg"
+                                 alt="Athletes Performance Analysis"
+                                 class="proj-image-v2"
+                                 width="1742"
+                                 height="980"
+                                 loading="lazy"
+                                 style="display:none;">
+                        </div>
+                        <div class="proj-body-v2">
+                            <p class="proj-desc-v2">Interactive Dashboard for Analyzing Olympic Athlete Performance Trends</p>
+                            <div class="proj-footer-v2">
+                                <div class="proj-meta">
+                                    <span><i class="uil uil-calendar-alt"></i> 17 December 2024</span>
+                                </div>
+                                <div class="proj-links-v2">
+                                    <a href="https://github.com/beingpratheek/Olympics-Athletes-Performance" class="proj-link-v2" target="_blank" rel="noopener">
+                                        <i class="uil uil-code-branch"></i>
+                                    </a>
+                                    <a href="https://pxxthik-olympics-athletes-performance.hf.space/" target="_blank" rel="noopener" class="proj-link-v2">
+                                        <i class="uil uil-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-card-v2">
+                        <div class="proj-header-v2">
+                            <h3 class="proj-title-v2">Real Estate Data Science Application</h3>
+                        </div>
+                        <div class="proj-image-container">
+                            <video class="proj-image-v2"
+                                   id="video-2"
+                                   src="./assets/projects/Real Estate Data Science Application.webm"
+                                   poster="./assets/projects/house-with-garden.jpg"
+                                   muted
+                                   preload="none"
+                                   playsinline></video>
+                            <img src="./assets/projects/house-with-garden.jpg"
+                                 alt="Real Estate Data Science Application"
+                                 class="proj-image-v2"
+                                 width="626"
+                                 height="351"
+                                 loading="lazy"
+                                 style="display:none;">
+                        </div>
+                        <div class="proj-body-v2">
+                            <p class="proj-desc-v2">Get instant price estimates using our AI-powered valuation tool 🤖</p>
+                            <div class="proj-footer-v2">
+                                <div class="proj-meta">
+                                    <span><i class="uil uil-calendar-alt"></i> 20 April 2024</span>
+                                </div>
+                                <div class="proj-links-v2">
+                                    <a href="https://github.com/beingpratheek/Real-Estate-Data-Science" class="proj-link-v2" target="_blank" rel="noopener">
+                                        <i class="uil uil-code-branch"></i>
+                                    </a>
+                                    <a href="https://pxxthik-capstone-real-estate.hf.space/" target="_blank" rel="noopener" class="proj-link-v2">
+                                        <i class="uil uil-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-card-v2">
+                        <div class="proj-header-v2">
+                            <h3 class="proj-title-v2">TV Shows Analysis</h3>
+                        </div>
+                        <div class="proj-image-container">
+                            <img src="./assets/projects/tvshowsproj.jpg" alt="TV Shows Analysis" class="proj-image-v2" width="800" height="420" loading="lazy">
+                        </div>
+                        <div class="proj-body-v2">
+                            <p class="proj-desc-v2">Analyzing TV shows, revealing viewer insights and market trends.</p>
+                            <div class="proj-footer-v2">
+                                <div class="proj-meta">
+                                    <span><i class="uil uil-calendar-alt"></i> 12 Nov 2023</span>
+                                </div>
+                                <div class="proj-links-v2">
+                                    <a href="https://github.com/beingpratheek/TV-Shows-Analysis" class="proj-link-v2" target="_blank" rel="noopener">
+                                        <i class="uil uil-code-branch"></i>
+                                    </a>
+                                    <a href="https://tvshows.streamlit.app/" target="_blank" rel="noopener" class="proj-link-v2">
+                                        <i class="uil uil-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-card-v2">
+                        <div class="proj-header-v2">
+                            <h3 class="proj-title-v2">Book Recommender System</h3>
+                        </div>
+                        <div class="proj-image-container">
+                            <img src="./assets/projects/bookrecproj.jpg" alt="Book Recommender System" class="proj-image-v2" width="800" height="420" loading="lazy">
+                        </div>
+                        <div class="proj-body-v2">
+                            <p class="proj-desc-v2">Book recommender with Collaborative Filtering & Nearest Neighbors.</p>
+                            <div class="proj-footer-v2">
+                                <div class="proj-meta">
+                                    <span><i class="uil uil-calendar-alt"></i> 4 Oct 2023</span>
+                                </div>
+                                <div class="proj-links-v2">
+                                    <a href="https://github.com/beingpratheek/Book-Recommender-System" class="proj-link-v2" target="_blank" rel="noopener">
+                                        <i class="uil uil-code-branch"></i>
+                                    </a>
+                                    <a href="https://book-recommender-cf.streamlit.app/" target="_blank" rel="noopener" class="proj-link-v2">
+                                        <i class="uil uil-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-
-
-            <!-- -------------- ABOUT BOX ---------------- -->
-
             <section class="section" id="smallIntro">
-                
+                <div class="row">
+                    <div>
+                        <div class="about-info">
+                            <h3>My introduction</h3>
+                            <p>I'm a results-driven data scientist with expertise in statistical analysis, machine
+                                learning, and data visualization. I turn data into actionable insights and have a track
+                                record of driving innovation in diverse industries. Let's connect to explore how I can
+                                contribute to your success.
+                            </p>
+                            <div id="techStacks"></div>
+                            <div class="about-btn">
+                                <button onclick="downloadCV()" class="btn">Download CV <i class="uil uil-import"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
-
-
-
-            <!-- -------------- PROJECT BOX ---------------- -->
-
-
-
-            <!-- -------------- CONTACT BOX ---------------- -->
-
 
         </main>
 
         <!-- --------------- FOOTER --------------- -->
         <footer class="section" id="contact-info">
-            
+            <a href="/contact" class="btn">Contact Me<i class="uil uil-angle-right"></i></a>
+            <div class="middle-footer">
+                <ul class="footer-social-icons">
+                    <li class="footer_menu_list">
+                        <a href="https://www.linkedin.com/in/pratheek-bedre/" class="flex-center" target="_blank" rel="noopener">
+                            <div class="icon"><i class="uil uil-linkedin-alt"></i></div> LinkedIn
+                        </a>
+                    </li>
+                    <li class="footer_menu_list">
+                        <a href="https://www.facebook.com/profile.php?id=100082734580353" class="flex-center" target="_blank" rel="noopener">
+                            <div class="icon"><i class="uil uil-facebook"></i></div>Facebook
+                        </a>
+                    </li>
+                    <li class="footer_menu_list">
+                        <a href="https://www.instagram.com/pxxthik/" class="flex-center" target="_blank" rel="noopener">
+                            <div class="icon"><i class="uil uil-instagram"></i></div>Instagram
+                        </a>
+                    </li>
+                    <li class="footer_menu_list">
+                        <a href="https://github.com/beingpratheek" class="flex-center" target="_blank" rel="noopener">
+                            <div class="icon"><i class="uil uil-github-alt"></i></div>Github
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="top-header" style="margin-bottom: 0;">
+                <span>Also Checkout My</span>
+            </div>
+
+            <div class="middle-footer">
+                <ul class="footer-social-icons">
+                    <li class="footer_menu_list">
+                        <a href="https://pxxthik.medium.com/" target="_blank" rel="noopener">Medium</a>
+                    </li>
+                    <li class="footer_menu_list">
+                        <a href="https://www.kaggle.com/pxxthik" target="_blank" rel="noopener">Kaggle</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bottom-footer">
+                <p>Copyright &copy; <a href="/">pxxthik</a> - All rights reserved
+                </p>
+            </div>
         </footer>
 
     </div>
 
 
     <!-- ----- TYPING JS Link ----- -->
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script defer src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
 
     <!-- ----- SCROLL REVEAL JS Link----- -->
-    <script src="https://unpkg.com/scrollreveal"></script>
+    <script defer src="https://unpkg.com/scrollreveal"></script>
 
     <!-- ----- MAIN JS ----- -->
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/projects.js"></script>
-    <script src="assets/js/htmlSections.js"></script>
+    <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/projects.js"></script>
 </body>
 
 </html>

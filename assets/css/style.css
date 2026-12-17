@@ -196,12 +196,6 @@ nav{
     margin: 0;
     display: inline-block;
 }
-.featured-text-card .hero-role{
-    margin: 8px 0 0;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-color-second);
-}
 .featured-name{
     font-size: 50px;
     font-weight: 600;
@@ -371,6 +365,7 @@ h3{
 /* ----- ABOUT / SKILLS BOX ----- */
 .about_image{
     width: 100%;
+    height: auto;
     border-radius: 12px;
 }
 .skills-box{

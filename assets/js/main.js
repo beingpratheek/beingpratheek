@@ -1,41 +1,32 @@
 /* ----- NAVIGATION BAR FUNCTION ----- */
 function myMenuFunction(){
   var menuBtn = document.getElementById("myNavMenu");
-
-  if(menuBtn.className === "nav-menu"){
-    menuBtn.className += " responsive";
+  if (!menuBtn) return;
+  // Only toggle the mobile drawer below the desktop breakpoint
+  if (window.matchMedia("(max-width: 900px)").matches) {
+    menuBtn.classList.toggle("responsive");
   } else {
-    menuBtn.className = "nav-menu";
+    menuBtn.classList.remove("responsive");
   }
 }
 
 /* ----- ADD SHADOW ON NAVIGATION BAR WHILE SCROLLING ----- */
-window.onscroll = function() {headerShadow()};
-
 function headerShadow() {
-  const navHeader =document.getElementById("header");
-
-  if (document.body.scrollTop > 50 || document.documentElement.scrollTop >  50) {
-
-    navHeader.style.boxShadow = "0 1px 6px rgba(0, 0, 0, 0.1)";
-    navHeader.style.height = "70px";
-    navHeader.style.lineHeight = "70px";
-
-  } else {
-
-    navHeader.style.boxShadow = "none";
-    navHeader.style.height = "90px";
-    navHeader.style.lineHeight = "90px";
-
-  }
+  const navHeader = document.getElementById("header");
+  if (!navHeader) return;
+  const scrolled = document.body.scrollTop > 50 || document.documentElement.scrollTop > 50;
+  navHeader.classList.toggle("header-scrolled", scrolled);
 }
+
+window.addEventListener("scroll", headerShadow, { passive: true });
+headerShadow();
 
 
 /* ----- TYPING EFFECT ----- */
 if (document.querySelector(".typedText")) {
   var typingEffect = new Typed(".typedText",{
-    strings : ["a backend developer, building toward systems design."],
-    loop : false,
+    strings : ["a Backend Developer", "Building Toward Systems Design."],
+    loop : true,
     typeSpeed : 100,
     backSpeed : 80,
     backDelay : 2000
@@ -44,15 +35,20 @@ if (document.querySelector(".typedText")) {
 
 
 /* ----- ## -- SCROLL REVEAL ANIMATION -- ## ----- */
+/* Fade only: distance 0 avoids leftover translateY transforms that paint over the fixed nav */
 const sr = ScrollReveal({
       origin: 'top',
-      distance: '40px',
+      distance: '0px',
       duration: 800,
-      reset: false     
+      reset: false,
+      opacity: 0,
+      easing: 'ease-out'
 })
 
 function clearRevealTransform(el) {
+  if (!el) return;
   el.style.transform = 'none';
+  el.style.webkitTransform = 'none';
 }
 
 /* -- HOME -- */
@@ -82,20 +78,11 @@ sr.reveal('.top-header',{
 
 /* ----- ## -- SCROLL REVEAL LEFT_RIGHT ANIMATION -- ## ----- */
 
-/* -- ABOUT INFO & CONTACT INFO -- */
-// const srLeft = ScrollReveal({
-// origin: 'left',
-// distance: '60px',
-// duration: 1000,
-// reset: false
-// })
-
 sr.reveal('.contact-info',{delay: 100, afterReveal: clearRevealTransform})
 sr.reveal('.about_image',{delay: 100, afterReveal: clearRevealTransform})
 sr.reveal('.about-info',{delay: 100, afterReveal: clearRevealTransform})
 sr.reveal('.skills-box',{delay: 100, afterReveal: clearRevealTransform})
 sr.reveal('.form-control',{delay: 100, afterReveal: clearRevealTransform})
-
 
 
 

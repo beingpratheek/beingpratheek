@@ -97,26 +97,36 @@ body{
 /* ----- NAVIGATION BAR ----- */
 nav{
     position: fixed;
+    top: 0;
+    left: 0;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     width: 100%;
     height: 90px;
-    line-height: 90px;
     background: var(--body-color);
     padding-inline: 9vw;
-    transition: .3s;
-    /* Keep nav above ScrollReveal layers (transform creates stacking contexts that otherwise paint over the bar) */
+    transition: height 0.25s ease, box-shadow 0.25s ease;
+    /* Stay above ScrollReveal layers without transform (transform breaks fixed descendants) */
     z-index: 1000;
     isolation: isolate;
-    transform: translateZ(0);
+}
+nav.header-scrolled{
+    height: 70px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
 }
 .nav-logo{
    position: relative;
+   display: flex;
+   align-items: center;
+   line-height: 1;
+   flex-shrink: 0;
 }
 .nav-name{
     font-size: 30px;
     font-weight: 600;
     color: var(--text-color-third);
+    line-height: 1;
 }
 .nav-logo span{
     position: absolute;
@@ -124,23 +134,32 @@ nav{
     right: -20px;
     font-size: 5em;
     color: var(--text-color-second);
+    pointer-events: none;
 }
 .nav-menu, .nav_menu_list{
     display: flex;
+    align-items: center;
 }
 .nav-menu .nav_list{
     list-style: none;
     position: relative;
+    display: flex;
+    align-items: center;
 }
 .nav-link{
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
     color: var(--text-color-second);
     font-weight: 500;
     padding-inline: 10px;
     margin-inline: 15px;
-    line-height: normal;
-    vertical-align: middle;
+    line-height: 1.2;
+}
+.nav-button{
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 .nav-menu-btn{
     display: none;

@@ -209,7 +209,6 @@ nav{
     margin-block: 20px;
 }
 .typedText{
-    text-transform: capitalize;
     color: var(--text-color-third);
 }
 .featured-text-info{

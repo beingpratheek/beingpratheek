@@ -34,7 +34,7 @@ function headerShadow() {
 /* ----- TYPING EFFECT ----- */
 if (document.querySelector(".typedText")) {
   var typingEffect = new Typed(".typedText",{
-    strings : ["Data Scientist", "AI Engineer"],
+    strings : ["a backend developer, building toward systems design."],
     loop : false,
     typeSpeed : 100,
     backSpeed : 80,

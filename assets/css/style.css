@@ -361,7 +361,15 @@ h3{
 #about .col{
     align-items: stretch;
 }
+#about .col:first-child{
+    position: relative;
+    min-height: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+}
 #about .col > picture{
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -409,9 +417,11 @@ h3{
     display: block;
 }
 #about .about_image{
+    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center top;
+    border-radius: 12px;
 }
 .skills-box{
     margin: 20px 0;
@@ -761,10 +771,16 @@ footer{
         width: 100%;
         height: auto;
     }
+    #about .col:first-child{
+        min-height: 0;
+        overflow: visible;
+    }
     #about .col > picture{
+        position: static;
         height: auto;
     }
     #about .about_image{
+        position: static;
         height: auto;
         object-fit: initial;
     }

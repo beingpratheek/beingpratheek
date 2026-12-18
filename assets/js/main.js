@@ -89,6 +89,6 @@ sr.reveal('.form-control',{delay: 100, afterReveal: clearRevealTransform})
 // Download cv
 
 function downloadCV() {
-  link = "https://drive.google.com/file/d/160w8uc2Ulwf_tLmdlcAc5eklWuMwnH-W/view?usp=sharing"
+  link = "https://drive.google.com/file/d/1eOzbNr4Ra7uDnY9XHpsN0PnyrB_4VqfC/view?usp=sharing"
   window.open(link, '_blank')
 }

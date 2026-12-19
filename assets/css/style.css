@@ -1057,3 +1057,200 @@ footer{
         max-width: unset;
     }
 }
+
+/* ----- CV PREVIEW OVERLAY ----- */
+.cv-modal{
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2vh 2vw;
+}
+
+.cv-modal.cv-modal-open{
+    display: flex;
+}
+
+.cv-modal-backdrop{
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 16, 30, 0.72);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.cv-modal-panel{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(1000px, 100%);
+    height: min(94vh, 1300px);
+    background: var(--color-white);
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    animation: cvModalIn 0.25s ease;
+}
+
+@keyframes cvModalIn{
+    from{ opacity: 0; transform: translateY(12px) scale(0.99); }
+    to{ opacity: 1; transform: none; }
+}
+
+.cv-modal-head{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    padding: 12px 14px 12px 20px;
+    background: var(--color-white);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cv-modal-title{
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color-second);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cv-modal-title-short{
+    display: none;
+}
+
+.cv-modal-actions{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.cv-modal-download{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    background: var(--first-color);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.cv-modal-download:hover{
+    background: var(--first-color-hover);
+    color: var(--color-white);
+}
+
+.cv-modal-download i{
+    font-size: 15px;
+    margin: 0;
+}
+
+.cv-modal-close{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    background: #efefef;
+    color: var(--text-color-second);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.cv-modal-close:hover{
+    background: #e2e2e2;
+    color: #000;
+}
+
+.cv-modal-body{
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #f4f4f6;
+}
+
+.cv-modal-body iframe{
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.cv-modal-fallback{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    height: 100%;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.cv-modal-fallback p{
+    max-width: 34ch;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-color-second);
+}
+
+.cv-modal-fallback a{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: var(--first-color);
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.cv-modal-fallback a:hover{
+    background: var(--first-color-hover);
+    color: var(--color-white);
+}
+
+@media (max-width: 700px){
+    .cv-modal{
+        padding: 0;
+    }
+    .cv-modal-panel{
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+    .cv-modal-head{
+        padding: 12px 14px;
+    }
+    .cv-modal-title{
+        font-size: 14px;
+    }
+    .cv-modal-title-long{
+        display: none;
+    }
+    .cv-modal-title-short{
+        display: inline;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .cv-modal-panel{
+        animation: none;
+    }
+}

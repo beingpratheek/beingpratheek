@@ -777,7 +777,8 @@ footer{
         flex-direction: column;
         flex-wrap: nowrap;
         justify-content: center;
-        row-gap: 0;
+        /* breathing room between the stacked drawer links; they were touching */
+        row-gap: 18px;
     }
     .nav-menu-btn{
         display: flex;

@@ -14,6 +14,8 @@
 #experience .exp-h3{font-size:22px;font-weight:600;line-height:1.25;color:#222;margin:0}
 #experience .exp-co{display:block;font-size:13.5px;color:#888;margin-top:2px}
 #experience .exp-date{display:block;font-size:13px;font-weight:500;color:rgb(30,159,171);margin-top:3px}
+/* location for each role: same spot (right after the company) and same style everywhere */
+#experience .exp-loc{font-size:13px;font-weight:500;color:#6f6f6f}
 #experience .exp-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:420px;padding-top:6px}
 #experience .exp-chips span{font-size:11.5px;font-weight:500;padding:5px 10px;border-radius:20px;
   color:var(--first-color,rgb(110,87,224));background:rgba(110,87,224,.09)}

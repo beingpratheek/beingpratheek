@@ -126,6 +126,13 @@ function cvBuild() {
   var actions = document.createElement("div");
   actions.className = "cv-modal-actions";
 
+  var openTab = document.createElement("a");
+  openTab.className = "cv-modal-open-tab";
+  openTab.href = CV_PDF_URL;
+  openTab.target = "_blank";
+  openTab.rel = "noopener";
+  openTab.textContent = "Open in a new tab";
+
   var dl = document.createElement("a");
   dl.className = "cv-modal-download";
   dl.href = CV_PDF_URL;
@@ -139,6 +146,7 @@ function cvBuild() {
   closeBtn.innerHTML = "&times;";
   closeBtn.addEventListener("click", cvClose);
 
+  actions.appendChild(openTab);
   actions.appendChild(dl);
   actions.appendChild(closeBtn);
   head.appendChild(title);

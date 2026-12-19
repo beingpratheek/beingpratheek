@@ -1130,6 +1130,20 @@ footer{
     flex-shrink: 0;
 }
 
+.cv-modal-open-tab{
+    font-size: 13px;
+    color: var(--text-color-second);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.cv-modal-open-tab:hover{
+    color: var(--first-color);
+    border-bottom-color: var(--first-color);
+}
+
 .cv-modal-download{
     display: inline-flex;
     align-items: center;
@@ -1246,6 +1260,9 @@ footer{
     }
     .cv-modal-title-short{
         display: inline;
+    }
+    .cv-modal-open-tab{
+        display: none;
     }
 }
 

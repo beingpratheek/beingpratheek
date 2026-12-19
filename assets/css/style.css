@@ -466,6 +466,12 @@ h3{
     border-radius: 5px;
 }
 
+/* keep every skills group flush with the column edge, including narrow phones
+   where the shared .col rule centres a short flex item */
+#skillsSection .col{
+    justify-content: flex-start;
+}
+
 /* ----- PROJECTS BOX ----- */
 /* Add to style.css */
 .project-mosaic {

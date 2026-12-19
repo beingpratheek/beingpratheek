@@ -289,6 +289,7 @@
                 </div>
 
                 <div class="certification-container" id="certificationContainer">
+                    <div class="cert-shell">
                     <div class="carousel-container">
                         <div class="carousel-wrapper">
                             <div class="carousel-track" id="carouselTrack">
@@ -438,17 +439,26 @@
                                 </div>
                             </div>
                         </div>
-                        <button class="carousel-btn carousel-btn-prev" onclick="previousSlide()">
-                            <i class="uil uil-angle-left"></i>
-                        </button>
-                        <button class="carousel-btn carousel-btn-next" onclick="nextSlide()">
-                            <i class="uil uil-angle-right"></i>
-                        </button>
+                    </div>
+                        <div class="cert-controls">
+                            <button class="carousel-btn carousel-btn-prev" onclick="previousSlide()" aria-label="Previous certificate">
+                                <i class="uil uil-angle-left"></i>
+                            </button>
+                            <div class="cert-thumbs" id="certThumbs">
+                                <button class="cert-thumb active" onclick="goToSlide(0)" aria-label="Show Data Science Mentorship Program (DSMP)"><img loading="lazy" src="assets/certificates/dsmp1.webp" alt=""></button>
+                                <button class="cert-thumb" onclick="goToSlide(1)" aria-label="Show AWS Certified SysOps Administrator – Associate"><img loading="lazy" src="assets/certificates/aws.webp" alt=""></button>
+                                <button class="cert-thumb" onclick="goToSlide(2)" aria-label="Show Data Science and Machine Learning Basic to Advanced"><img loading="lazy" src="assets/certificates/ds-and-ml-by-raj.webp" alt=""></button>
+                                <button class="cert-thumb" onclick="goToSlide(3)" aria-label="Show Python And Django Framework For Beginners Complete Course"><img loading="lazy" src="assets/certificates/python-django.webp" alt=""></button>
+                            </div>
+                            <button class="carousel-btn carousel-btn-next" onclick="nextSlide()" aria-label="Next certificate">
+                                <i class="uil uil-angle-right"></i>
+                            </button>
+                        </div>
                         <div class="carousel-dots">
-                            <button class="carousel-dot active" onclick="goToSlide(0)"></button>
-                            <button class="carousel-dot" onclick="goToSlide(1)"></button>
-                            <button class="carousel-dot" onclick="goToSlide(2)"></button>
-                            <button class="carousel-dot" onclick="goToSlide(3)"></button>
+                            <button class="carousel-dot active" onclick="goToSlide(0)" aria-label="Certificate 1"></button>
+                            <button class="carousel-dot" onclick="goToSlide(1)" aria-label="Certificate 2"></button>
+                            <button class="carousel-dot" onclick="goToSlide(2)" aria-label="Certificate 3"></button>
+                            <button class="carousel-dot" onclick="goToSlide(3)" aria-label="Certificate 4"></button>
                         </div>
                     </div>
                 </div>

@@ -15,6 +15,11 @@ function updateCarousel() {
     dots.forEach((dot, index) => {
         dot.classList.toggle('active', index === currentSlide);
     });
+
+    const thumbs = document.querySelectorAll('.cert-thumb');
+    thumbs.forEach((thumb, index) => {
+        thumb.classList.toggle('active', index === currentSlide);
+    });
 }
 
 function nextSlide() {
@@ -75,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
         updateCarousel();
         startAutoPlay();
 
-        const carouselContainer = document.querySelector('.carousel-container');
+        const carouselContainer = document.querySelector('.cert-shell') || document.querySelector('.carousel-container');
         if (carouselContainer) {
             carouselContainer.addEventListener('mouseenter', pauseAutoPlay);
             carouselContainer.addEventListener('mouseleave', resumeAutoPlay);

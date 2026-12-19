@@ -472,6 +472,17 @@ h3{
     justify-content: flex-start;
 }
 
+@media only screen and (max-width: 900px){
+    /* one even gap between stacked groups: without this each box keeps its 20px
+       margins inside a row and the rows add a 50px gap, so the spacing alternates */
+    #skillsSection .row{
+        gap: 0;
+    }
+    #skillsSection .skills-box{
+        margin: 24px 0;
+    }
+}
+
 /* ----- PROJECTS BOX ----- */
 /* Add to style.css */
 .project-mosaic {

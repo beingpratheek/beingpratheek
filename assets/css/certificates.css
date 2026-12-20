@@ -36,14 +36,14 @@
 }
 
 .cert-visual {
-    flex: 0 0 40%;
+    flex: 0 0 50%;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     background: linear-gradient(135deg, rgba(110, 87, 224, 0.08) 0%, rgba(0, 201, 255, 0.04) 100%);
-    padding: 40px 20px;
+    padding: 32px 22px;
 }
 
 .cert-icon {
@@ -62,8 +62,10 @@
 }
 
 .cert-image-container {
+    /* was capped at 280px, which letterboxed the certificate inside a panel
+       twice its height; let it use the whole panel width instead */
     width: 100%;
-    max-width: 280px;
+    max-width: 100%;
     text-align: center;
 }
 
@@ -81,7 +83,7 @@
 
 .cert-content {
     flex: 1;
-    padding: 40px;
+    padding: 32px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -297,7 +299,10 @@
     
     .cert-visual {
         flex: none;
-        padding: 30px 20px 20px;
+        /* keep the award badge off the certificate: it sits in the top right
+           corner, so the image starts below it instead of under it */
+        justify-content: flex-start;
+        padding: 76px 12px 14px;
     }
     
     .cert-content {
@@ -336,7 +341,7 @@
     }
     
     .certification-container {
-        padding: 0 10px;
+        padding: 0;
     }
 }
 
